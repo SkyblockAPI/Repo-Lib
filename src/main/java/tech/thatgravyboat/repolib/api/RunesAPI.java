@@ -44,7 +44,7 @@ public class RunesAPI {
             String id,
             int tier,
             @Deprecated(forRemoval = true) String texture,
-            @Deprecated(forRemoval = true) String name,
+            String name,
             @Deprecated(forRemoval = true) List<String> lore,
             @NotNull JsonObject item
     ) {
