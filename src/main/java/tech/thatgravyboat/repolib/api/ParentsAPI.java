@@ -4,9 +4,15 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.*;
 import tech.thatgravyboat.repolib.internal.Utils;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Queue;
 
 public final class ParentsAPI {
     private final Map<String, List<String>> parentToChildren = new HashMap<>();
@@ -17,10 +23,10 @@ public final class ParentsAPI {
         childToParent.clear();
         if (json instanceof JsonObject object) {
             for (var entry : object.entrySet()) {
-                String parent = entry.getKey().toUpperCase(Locale.ROOT);
+                String parent = entry.getKey().toUpperCase(Locale.ROOT).replace("-", ":");
                 List<String> children = new ArrayList<>();
                 for (JsonElement childElement : entry.getValue().getAsJsonArray()) {
-                    String child = childElement.getAsString().toUpperCase(Locale.ROOT);
+                    String child = childElement.getAsString().toUpperCase(Locale.ROOT).replace("-", ":");
                     children.add(child);
                     this.childToParent.put(child, parent);
                 }
